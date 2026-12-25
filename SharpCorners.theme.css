@@ -1,0 +1,92 @@
+/**
+ * @name SharpCorners
+ * @author iris
+ * @description Squares off Discord's corners, scrollbars, avatars and status badges without changing colors or fonts.
+ * @version 1.0.0
+ * @license MIT
+ * @website https://github.com/1215-tech/SharpCorners
+ */
+
+/*
+ * Sharp corner rules extracted from Gruvbox Sharp (lines 608–673) by round-panda (Liang Zhang):
+ * https://github.com/round-panda/gruvbox-sharp — MIT License.
+ * Removes border radii and replaces round avatar/status masks with square ones.
+ * Colors are not included: the status outline uses the active theme's variables.
+ * Override with `--vc-sharp-status-stroke` in Quick CSS if needed.
+ */
+
+* {
+  border-radius: 0 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 0 !important;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 0 !important;
+}
+
+foreignObject[mask] {
+  mask: none !important;
+}
+
+[class*="mask"] circle[fill="black"],
+[class*="svg"] circle[fill="black"],
+[class*="mask"] circle[fill="white"],
+[class*="svg"] circle[fill="white"],
+[class*="mask"] rect[fill="black"],
+[class*="svg"] rect[fill="black"] {
+  display: none !important;
+}
+
+rect[mask*="status"] {
+  mask: none !important;
+  stroke: var(
+    --vc-sharp-status-stroke,
+    var(
+      --background-base-lowest,
+      var(
+        --app-frame-background,
+        var(--background-secondary, var(--background-primary, var(--background-tertiary, transparent)))
+      )
+    )
+  ) !important;
+  stroke-width: 10px !important;
+  paint-order: stroke fill !important;
+}
+
+foreignObject[width="20"][height="20"]:has(~ g),
+foreignObject[width="24"][height="24"]:has(~ g),
+foreignObject[width="32"][height="32"]:has(~ g),
+foreignObject[width="40"][height="40"]:has(~ g) {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 65%, 65% 65%, 65% 100%, 0% 100%) !important;
+}
+
+foreignObject[width="32"][height="32"]:has(~ g rect[mask="url(#svg-mask-status-online-mobile)"]),
+foreignObject[width="40"][height="40"]:has(~ g rect[mask="url(#svg-mask-status-online-mobile)"]) {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 49%, 65% 49%, 65% 100%, 0% 100%) !important;
+}
+
+foreignObject[width="80"][height="80"][mask] ~ g rect {
+  transform: translate(16px, 16px) !important;
+}
+
+foreignObject[width="80"][height="80"]:has(~ g rect[mask="url(#svg-mask-status-online-mobile)"]) {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 90%, 95% 100%, 0% 100%) !important;
+}
+
+foreignObject[width="120"][height="120"][mask] ~ g rect {
+  transform: translate(25px, 25px) !important;
+}
+
+foreignObject[width="120"][height="120"]:has(~ g rect[mask="url(#svg-mask-status-online-mobile)"]) {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 88.7%, 95% 88.7%, 95% 100%, 0% 100%) !important;
+}
+
+foreignObject [class*="avatarStack_"],
+foreignObject [class*="avatarStack_"]::after,
+foreignObject [class*="avatarStack_"] > * {
+  clip-path: none !important;
+  border-radius: 0 !important;
+}
